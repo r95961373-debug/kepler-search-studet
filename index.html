@@ -3,199 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kepler Search — Global Student Flights & Stays</title>
+  <title>Kepler Search — Pro Student Flight Engine & Budget Planner</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-light: #1e293b;
+      --border: rgba(255, 255, 255, 0.1);
+      --green: #10b981;
+      --green-dark: #059669;
+      --blue: #38bdf8;
+      --purple: #818cf8;
+      --red: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body {
-      background: radial-gradient(ellipse at top, #13223f 0%, #070b14 60%);
-      color: #f8fafc;
+      background: radial-gradient(circle at 20% 0%, #132347 0%, var(--bg) 55%);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Top Minimal Header */
+    /* Header */
     header {
-      max-width: 1120px;
+      max-width: 1140px;
       width: 100%;
       margin: 0 auto;
       padding: 20px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
-    .brand-icon {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #38bdf8);
-      color: #070b14; font-weight: 900; font-size: 19px;
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: #070b14; font-weight: 900; font-size: 20px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
     }
-    .brand-text { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
-    .brand-pill {
-      font-size: 11px; font-weight: 700; color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 2px 8px; border-radius: 20px;
+    .logo-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .cur-box {
+      background: var(--panel); color: #fff; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .tg-link {
-      background: #10b981; color: #070b14; padding: 10px 20px; border-radius: 30px;
-      font-size: 14px; font-weight: 800; text-decoration: none; transition: 0.2s;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+    .tg-cta {
+      background: var(--green); color: #070b14; padding: 10px 18px; border-radius: 9px;
+      font-weight: 800; font-size: 13px; text-decoration: none; transition: 0.2s;
     }
-    .tg-link:hover { background: #34d399; transform: translateY(-1px); }
+    .tg-cta:hover { background: #34d399; }
 
-    /* Main Container */
-    main {
-      max-width: 1040px;
-      width: 100%;
-      margin: auto;
-      padding: 28px 20px 60px;
-      text-align: center;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399; padding: 6px 15px; border-radius: 30px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px;
-    }
-    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: blink 1.5s infinite; }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    /* Container */
+    main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 36px 20px 60px; flex: 1; }
 
-    h1 {
-      font-size: clamp(32px, 5vw, 54px);
-      font-weight: 900;
-      letter-spacing: -1.3px;
-      line-height: 1.1;
-      margin-bottom: 14px;
+    .hero { text-align: center; margin-bottom: 34px; }
+    .pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.12); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35); padding: 6px 16px; border-radius: 30px;
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
     }
-    h1 span { background: linear-gradient(90deg, #10b981, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { color: #94a3b8; font-size: 17px; max-width: 640px; margin: 0 auto 34px; line-height: 1.5; }
+    .hero h1 { font-size: clamp(30px, 4.5vw, 48px); font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; }
+    .hero h1 span { color: var(--green); }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin: 0 auto; }
 
-    /* Google Flights Inspired Elevated Search Card */
-    .flight-panel {
-      background: rgba(17, 25, 44, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
-      position: relative;
+    /* Search Card */
+    .card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 32px;
     }
+    .mode-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .m-btn {
+      background: #090e1a; color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .m-btn.active { background: var(--green); color: #070b14; border-color: var(--green); }
 
-    /* Top Mini Options Row (Google Flights Style) */
-    .options-bar {
-      display: flex; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;
-    }
-    .mini-select {
-      background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12);
-      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none;
-    }
-    .mini-select option { background: #0f172a; color: #fff; }
-    .zero-tag { margin-left: auto; font-size: 12px; color: #10b981; font-weight: 700; }
-
-    /* Main Input Grid */
     .search-grid {
       display: grid;
-      grid-template-columns: 1.2fr auto 1.2fr 1fr;
-      gap: 10px;
-      align-items: center;
-    }
-    .field-box {
-      background: #090e1a;
-      border: 1px solid #1e293b;
-      border-radius: 13px;
-      padding: 10px 15px;
-      text-align: left;
-      transition: 0.2s;
-    }
-    .field-box:focus-within { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
-    .field-box label { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
-    .field-box input {
-      width: 100%; background: transparent; border: none; color: #fff;
-      font-size: 15px; font-weight: 600; outline: none;
-    }
-
-    .swap-circle {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: #16213a; border: 1px solid #293859; color: #38bdf8;
-      font-size: 17px; font-weight: 700; cursor: pointer; transition: 0.2s;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .swap-circle:hover { background: #38bdf8; color: #070b14; transform: rotate(180deg); }
-
-    /* Floating Google-Style Explore/Search Button */
-    .submit-wrap { margin-top: 20px; display: flex; justify-content: center; }
-    .explore-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #070b14; border: none; padding: 14px 36px; border-radius: 30px;
-      font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.2s;
-      display: inline-flex; align-items: center; gap: 9px;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
-    }
-    .explore-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-
-    /* Student Helper Pills */
-    .helper-pills {
-      display: flex; justify-content: center; gap: 10px; margin-top: 28px; flex-wrap: wrap;
-    }
-    .pill-link {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e2e8f0; padding: 9px 16px; border-radius: 25px; font-size: 13px; font-weight: 600;
-      text-decoration: none; transition: 0.2s;
-    }
-    .pill-link:hover { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
-
-    /* Trending Global Routes Grid */
-    .section-label { margin: 40px 0 16px; font-size: 14px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; }
-    .routes-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .route-card {
-      background: rgba(17, 25, 44, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 15px;
-      padding: 18px;
-      text-align: left;
-      text-decoration: none;
-      color: #fff;
-      transition: 0.2s;
-      display: block;
-    }
-    .route-card:hover { border-color: #10b981; transform: translateY(-3px); background: rgba(16, 185, 129, 0.07); }
-    .rc-top { font-size: 11px; color: #38bdf8; font-weight: 700; margin-bottom: 6px; }
-    .rc-cities { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-    .rc-price { font-size: 18px; font-weight: 900; color: #10b981; }
-    .rc-sub { font-size: 12px; color: #64748b; margin-top: 4px; }
-
-    /* Compact Baggage Cheat-Sheet Bar */
-    .bag-bar {
-      margin-top: 28px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      grid-template-columns: 1.2fr auto 1.2fr 1fr auto;
       gap: 12px;
-      font-size: 13px;
-      color: #cbd5e1;
+      align-items: end;
     }
-    .bag-bar strong { color: #10b981; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .field input, .field select {
+      width: 100%; background: #070b14; border: 1px solid #1e293b; color: #fff;
+      padding: 14px; border-radius: 11px; font-size: 15px; font-weight: 600; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--blue); }
 
-    @media (max-width: 860px) {
-      .search-grid { grid-template-columns: 1fr; }
-      .swap-circle { margin: 0 auto; }
-      .routes-grid { grid-template-columns: repeat(2, 1fr); }
-      .zero-tag { display: none; }
+    .swap-btn {
+      height: 48px; width: 44px; border-radius: 11px; background: var(--panel-light);
+      border: 1px solid var(--border); color: var(--blue); font-size: 18px; font-weight: 700; cursor: pointer;
     }
-    @media (max-width: 520px) {
-      .routes-grid { grid-template-columns: 1fr; }
-      header { padding: 16px; }
-      .brand-pill { display: none; }
+    .swap-btn:hover { background: var(--blue); color: #070b14; }
+
+    .search-submit {
+      height: 48px; padding: 0 28px; border-radius: 11px; background: var(--green);
+      color: #070b14; border: none; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s;
+    }
+    .search-submit:hover { background: #34d399; }
+
+    /* Two-Column Pro Student Tools Section */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .tool-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .tool-box h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .tool-desc { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    .calc-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .budget-summary {
+      background: #070b14; border: 1px solid #1e293b; border-radius: 14px; padding: 18px;
+    }
+    .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .total-num { font-size: 30px; font-weight: 900; color: var(--green); }
+    .per-day { font-size: 13px; color: var(--blue); font-weight: 700; }
+
+    .progress-bar { height: 12px; background: #1e293b; border-radius: 8px; overflow: hidden; display: flex; margin-bottom: 10px; }
+    .p-fl { background: var(--blue); }
+    .p-ho { background: var(--green); }
+    .p-fd { background: var(--purple); }
+    .p-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
+
+    /* Baggage Checker */
+    .bag-result {
+      background: #070b14; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; margin-top: 14px;
+    }
+    .bag-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+    .bag-row:last-child { border-bottom: none; }
+    .bag-tip { margin-top: 12px; font-size: 13px; color: #34d399; background: rgba(16,185,129,0.08); padding: 10px; border-radius: 8px; }
+
+    /* Student Hacks Checklist */
+    .hacks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .hack-card {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .hack-card h3 { font-size: 15px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    .hack-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 880px) {
+      .search-grid { grid-template-columns: 1fr; }
+      .swap-btn { width: 100%; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .hacks-grid { grid-template-columns: 1fr; }
     }
     footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); }
   </style>
@@ -203,182 +169,268 @@
 <body>
 
   <header>
-    <a href="#" class="brand">
-      <div class="brand-icon">K</div>
-      <span class="brand-text">Kepler Search</span>
-      <span class="brand-pill">Student Edition</span>
+    <a href="#" class="logo">
+      <div class="logo-mark">K</div>
+      <span class="logo-title">Kepler <span style="color:var(--green)">Search</span></span>
     </a>
-    <a href="https://t.me" target="_blank" rel="noopener" class="tg-link">Join Free Deal Bot ➔</a>
+    <div class="nav-right">
+      <select id="cur" class="cur-box" onchange="recalcBudget()">
+        <option value="EUR">€ EUR</option>
+        <option value="USD">$ USD</option>
+        <option value="GBP">£ GBP</option>
+      </select>
+      <a id="tg-header" href="#" target="_blank" rel="noopener" class="tg-cta">🤖 Free Deal Bot</a>
+    </div>
   </header>
 
   <main>
-    <div class="eyebrow"><span class="pulse-dot"></span> AI-Powered Global Student Travel Engine</div>
-    <h1>Where will your <span>student budget</span> take you?</h1>
-    <p class="subtitle">Compare real flights & hostels worldwide with ZERO hidden fees. Type any city or airport below and search in one click.</p>
+    <div class="hero">
+      <div class="pill">⚡ Direct Student Search • Zero Booking Fees</div>
+      <h1>Search Real <span>Student Flights & Hostels</span></h1>
+      <p>Direct search to live fares without middleman markups, plus a built-in Student Trip Budget Planner & Airline Bag Checker.</p>
+    </div>
 
-    <!-- Pure HTML Form (Works 100% Everywhere Without Popup Blockers) -->
-    <div class="flight-panel">
-      <form id="kepler-form" action="https://google.com" method="get" target="_blank" onsubmit="prepareQuery()">
-        <input type="hidden" id="final-q" name="q" value="Flights from London to Barcelona" />
+    <!-- DIRECT SEARCH ENGINE CARD -->
+    <div class="card">
+      <div class="mode-tabs">
+        <button type="button" class="m-btn active" id="tab-fl" onclick="setMode('flights')">✈️ Student Flights</button>
+        <button type="button" class="m-btn" id="tab-ho" onclick="setMode('hostels')">🏨 Budget Hostels</button>
+      </div>
 
-        <div class="options-bar">
-          <select id="mode-select" class="mini-select" onchange="updateFormAction()">
-            <option value="flights">✈️ Flights</option>
-            <option value="hostels">🏨 Student Hostels</option>
-          </select>
-          <select id="trip-select" class="mini-select">
-            <option value="Roundtrip">⇄ Roundtrip</option>
-            <option value="One way">→ One-Way</option>
-          </select>
-          <select id="bag-select" class="mini-select">
-            <option value="free carry on bag">🎒 Carry-on Included</option>
-            <option value="student discount">🎓 Student Fare</option>
-          </select>
-          <span class="zero-tag">✓ 100% Zero Booking Markups</span>
-        </div>
-
+      <form id="direct-form" method="get" target="_blank" onsubmit="buildDirectSearch()">
+        <input type="hidden" id="q-input" name="q" value="" />
         <div class="search-grid">
-          <div class="field-box">
-            <label>Where From?</label>
-            <input type="text" id="origin" list="world-cities" value="London" placeholder="City or Airport (e.g. Dhaka, NYC)" required />
+          <div class="field">
+            <label id="lbl-from">From (Origin)</label>
+            <input type="text" id="inp-from" list="cities" value="London" placeholder="e.g. Dhaka, London, NYC" required />
           </div>
 
-          <button type="button" class="swap-circle" title="Swap Cities" onclick="swapLocations()">⇄</button>
+          <button type="button" class="swap-btn" id="btn-swap" onclick="swapAirports()" title="Swap">⇄</button>
 
-          <div class="field-box">
-            <label>Where To?</label>
-            <input type="text" id="destination" list="world-cities" value="Barcelona" placeholder="City, Country or Anywhere" required />
+          <div class="field">
+            <label id="lbl-to">To (Destination)</label>
+            <input type="text" id="inp-to" list="cities" value="Barcelona" placeholder="e.g. Barcelona, Dublin, Tokyo" required />
           </div>
 
-          <div class="field-box">
-            <label>When?</label>
-            <input type="text" id="travel-when" value="Spring 2027" placeholder="e.g. May 2027" />
+          <div class="field">
+            <label>Travel Month</label>
+            <input type="text" id="inp-date" value="Spring 2027" placeholder="e.g. May 2027" />
           </div>
-        </div>
 
-        <div class="submit-wrap">
-          <button type="submit" class="explore-btn">🔍 Search Best Student Fares</button>
+          <button type="submit" class="search-submit">Search Fares ➔</button>
         </div>
       </form>
     </div>
 
-    <!-- Global Cities & Airports Autocomplete List -->
-    <datalist id="world-cities">
-      <option value="Dhaka (DAC), Bangladesh">
-      <option value="Chattogram (CGP), Bangladesh">
-      <option value="London (LHR/STN), UK">
-      <option value="Dublin (DUB), Ireland">
-      <option value="New York (JFK/EWR), USA">
-      <option value="Barcelona (BCN), Spain">
-      <option value="Rome (FCO), Italy">
-      <option value="Paris (CDG), France">
-      <option value="Amsterdam (AMS), Netherlands">
-      <option value="Berlin (BER), Germany">
-      <option value="Vienna (VIE), Austria">
-      <option value="Budapest (BUD), Hungary">
-      <option value="Prague (PRG), Czechia">
-      <option value="Lisbon (LIS), Portugal">
-      <option value="Athens (ATH), Greece">
-      <option value="Tokyo (HND/NRT), Japan">
-      <option value="Seoul (ICN), South Korea">
-      <option value="Singapore (SIN), Singapore">
-      <option value="Kuala Lumpur (KUL), Malaysia">
-      <option value="Bangkok (BKK), Thailand">
-      <option value="Dubai (DXB), UAE">
-      <option value="Doha (DOH), Qatar">
-      <option value="Istanbul (IST), Turkey">
-      <option value="Toronto (YYZ), Canada">
-      <option value="Vancouver (YVR), Canada">
-      <option value="Los Angeles (LAX), USA">
-      <option value="San Francisco (SFO), USA">
-      <option value="Chicago (ORD), USA">
-      <option value="Sydney (SYD), Australia">
-      <option value="Melbourne (MEL), Australia">
-      <option value="Anywhere (Explore Cheapest Destinations)">
+    <datalist id="cities">
+      <option value="Dhaka (DAC)">
+      <option value="Chattogram (CGP)">
+      <option value="London (LHR/STN)">
+      <option value="Dublin (DUB)">
+      <option value="New York (JFK)">
+      <option value="Barcelona (BCN)">
+      <option value="Rome (FCO)">
+      <option value="Paris (CDG)">
+      <option value="Amsterdam (AMS)">
+      <option value="Berlin (BER)">
+      <option value="Vienna (VIE)">
+      <option value="Budapest (BUD)">
+      <option value="Prague (PRG)">
+      <option value="Tokyo (HND)">
+      <option value="Toronto (YYZ)">
+      <option value="Sydney (SYD)">
     </datalist>
 
-    <!-- Student Helper Quick Links -->
-    <div class="helper-pills">
-      <a class="pill-link" href="https://google.com" target="_blank" rel="noopener">🌍 Explore Cheapest Places Map</a>
-      <a class="pill-link" href="https://hostelworld.com" target="_blank" rel="noopener">🛏️ Top-Rated Student Hostels</a>
-      <a class="pill-link" href="https://studentuniverse.com" target="_blank" rel="noopener">🎓 Verified Student Flight Discounts</a>
-      <a class="pill-link" href="https://t.me" target="_blank" rel="noopener">🤖 24/7 Mistake Fare Alerts</a>
+    <!-- PRO STUDENT BUDGET PLANNER + AIRLINE BAG CHECKER -->
+    <div class="tools-grid">
+      <!-- Budget Planner -->
+      <div class="tool-box">
+        <h2>📊 Smart Student Trip Budget Planner</h2>
+        <p class="tool-desc">Plan your complete trip cost before booking so you never run out of money abroad.</p>
+
+        <div class="calc-inputs">
+          <div class="field">
+            <label>Trip Days</label>
+            <input type="number" id="c-days" value="5" min="1" oninput="recalcBudget()" />
+          </div>
+          <div class="field">
+            <label>Flight Ticket</label>
+            <input type="number" id="c-flight" value="45" min="0" oninput="recalcBudget()" />
+          </div>
+          <div class="field">
+            <label>Hostel / Night</label>
+            <input type="number" id="c-hostel" value="22" min="0" oninput="recalcBudget()" />
+          </div>
+          <div class="field">
+            <label>Food & Transit / Day</label>
+            <input type="number" id="c-daily" value="20" min="0" oninput="recalcBudget()" />
+          </div>
+        </div>
+
+        <div class="budget-summary">
+          <div class="total-row">
+            <div>
+              <div style="font-size:11px;color:var(--muted);font-weight:700;">TOTAL ESTIMATED COST</div>
+              <div class="total-num" id="out-total">€255</div>
+            </div>
+            <div class="per-day" id="out-avg">€51 / day all-in</div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="p-fl" id="bar-f" style="width:18%"></div>
+            <div class="p-ho" id="bar-h" style="width:43%"></div>
+            <div class="p-fd" id="bar-d" style="width:39%"></div>
+          </div>
+
+          <div class="p-labels">
+            <span>🔵 Flight: <b id="txt-f">€45</b></span>
+            <span>🟢 Hostel: <b id="txt-h">€110</b></span>
+            <span>🟣 Food & Metro: <b id="txt-d">€100</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airline Bag Checker -->
+      <div class="tool-box">
+        <h2>🎒 Budget Airline Bag Size Checker</h2>
+        <p class="tool-desc">Check strict under-seat bag rules to avoid $60–$99 gate penalties.</p>
+
+        <div class="field">
+          <label>Select Airline</label>
+          <select id="bag-airline" onchange="updateBagInfo()">
+            <option value="ryanair">Ryanair (Europe)</option>
+            <option value="wizzair">Wizz Air (Europe & UK)</option>
+            <option value="easyjet">easyJet (UK & Europe)</option>
+            <option value="spirit">Spirit Airlines (USA)</option>
+            <option value="frontier">Frontier Airlines (USA)</option>
+            <option value="airasia">AirAsia (Asia)</option>
+          </select>
+        </div>
+
+        <div class="bag-result">
+          <div class="bag-row">
+            <span style="color:var(--muted);">Free Personal Bag:</span>
+            <strong id="b-dim" style="color:var(--green);">40 × 20 × 25 cm</strong>
+          </div>
+          <div class="bag-row">
+            <span style="color:var(--muted);">Max Weight:</span>
+            <strong id="b-wt">Must fit under seat</strong>
+          </div>
+          <div class="bag-row">
+            <span style="color:var(--muted);">Gate Fee if Oversized:</span>
+            <strong id="b-pen" style="color:var(--red);">€46 – €70</strong>
+          </div>
+          <div class="bag-tip" id="b-advice">💡 Tip: Use a soft 20L backpack—never bring a hard-shell suitcase without Priority!</div>
+        </div>
+      </div>
     </div>
 
-    <!-- Trending Global Student Routes -->
-    <div class="section-label">🔥 Live Trending Student Routes (1-Click Search)</div>
-    <div class="routes-grid">
-      <a class="route-card" href="https://google.com" target="_blank" rel="noopener">
-        <div class="rc-top">EUROPE FLASH</div>
-        <div class="rc-cities">London ➔ Barcelona</div>
-        <div class="rc-price">From £34 Roundtrip</div>
-        <div class="rc-sub">Free under-seat cabin bag</div>
-      </a>
-      <a class="route-card" href="https://google.com" target="_blank" rel="noopener">
-        <div class="rc-top">TRANSATLANTIC</div>
-        <div class="rc-cities">New York ➔ Dublin</div>
-        <div class="rc-price">From $298 Roundtrip</div>
-        <div class="rc-sub">Student carry-on included</div>
-      </a>
-      <a class="route-card" href="https://google.com" target="_blank" rel="noopener">
-        <div class="rc-top">INTERNATIONAL STUDENT</div>
-        <div class="rc-cities">Dhaka ➔ London</div>
-        <div class="rc-price">Student Extra Baggage</div>
-        <div class="rc-sub">Compare Qatar, Emirates & Biman</div>
-      </a>
-      <a class="route-card" href="https://google.com" target="_blank" rel="noopener">
-        <div class="rc-top">BUDGET STAY</div>
-        <div class="rc-cities">Budapest Hostels</div>
-        <div class="rc-price">From €22 / Night</div>
-        <div class="rc-sub">Free breakfast • City center</div>
-      </a>
-    </div>
-
-    <!-- Quick Airline Bag Size Cheat Sheet -->
-    <div class="bag-bar">
-      <span>🎒 <strong>Avoid $60+ Gate Fees — Free Under-Seat Bag Limits:</strong></span>
-      <span>Ryanair: <strong>40×20×25 cm</strong></span>
-      <span>Wizz Air: <strong>40×30×20 cm</strong></span>
-      <span>easyJet: <strong>45×36×20 cm</strong></span>
-      <span>Spirit/Frontier: <strong>18×14×8 in</strong></span>
+    <!-- 3 ESSENTIAL STUDENT TRAVEL HACKS -->
+    <div class="hacks-grid">
+      <div class="hack-card">
+        <h3>1. Tuesday & Wednesday Rule</h3>
+        <p>Student flights in Europe and the US are up to 45% cheaper when flying on Tuesdays or Wednesdays instead of Friday–Sunday.</p>
+      </div>
+      <div class="hack-card">
+        <h3>2. ISIC & .edu Student Perks</h3>
+        <p>Always carry your university ID—it unlocks 10–20% airline discounts, extra checked bags, and free museum entry across Europe.</p>
+      </div>
+      <div class="hack-card">
+        <h3>3. Instant Mistake Fare Alerts</h3>
+        <p>Airlines fix pricing errors within hours. Join <strong>@keplerdealsglobal</strong> on Telegram to get real-time alerts before fares vanish.</p>
+      </div>
     </div>
   </main>
 
   <footer>
-    © 2026 Kepler Student Travel Deals • Built for Global Students • Daily AI Alerts: @keplerdealsglobal
+    © 2026 Kepler Student Travel Deals • Engineered for Global Students
   </footer>
 
   <script>
-    function swapLocations() {
-      const o = document.getElementById("origin");
-      const d = document.getElementById("destination");
-      const temp = o.value;
-      o.value = d.value;
-      d.value = temp;
-    }
+    const proto = "https:" + "//";
+    document.getElementById("tg-header").href = proto + "t.me" + "/keplerdealsglobal";
 
-    function updateFormAction() {
-      const mode = document.getElementById("mode-select").value;
-      const form = document.getElementById("kepler-form");
-      form.action = mode === "flights"
-        ? "https://google.com"
-        : "https://google.com";
-    }
+    let currentMode = "flights";
+    const googleDomain = proto + "www.google." + "com";
 
-    function prepareQuery() {
-      const mode = document.getElementById("mode-select").value;
-      const origin = document.getElementById("origin").value.trim() || "London";
-      const dest = document.getElementById("destination").value.trim() || "Barcelona";
-      const when = document.getElementById("travel-when").value.trim();
-      const trip = document.getElementById("trip-select").value;
-      const bag = document.getElementById("bag-select").value;
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("tab-fl").classList.toggle("active", mode === "flights");
+      document.getElementById("tab-ho").classList.toggle("active", mode === "hostels");
 
       if (mode === "flights") {
-        document.getElementById("final-q").value = `Flights from ${origin} to ${dest} ${when} ${trip} ${bag}`;
+        document.getElementById("lbl-from").parentElement.style.display = "block";
+        document.getElementById("btn-swap").style.display = "block";
+        document.getElementById("lbl-to").textContent = "To (Destination)";
       } else {
-        document.getElementById("final-q").value = `Cheap student hostels in ${dest} ${when}`;
+        document.getElementById("lbl-from").parentElement.style.display = "none";
+        document.getElementById("btn-swap").style.display = "none";
+        document.getElementById("lbl-to").textContent = "Destination City for Hostels";
       }
     }
+
+    function swapAirports() {
+      const f = document.getElementById("inp-from");
+      const t = document.getElementById("inp-to");
+      const tmp = f.value;
+      f.value = t.value;
+      t.value = tmp;
+    }
+
+    function buildDirectSearch() {
+      const form = document.getElementById("direct-form");
+      const from = document.getElementById("inp-from").value.trim() || "London";
+      const to = document.getElementById("inp-to").value.trim() || "Barcelona";
+      const date = document.getElementById("inp-date").value.trim();
+
+      if (currentMode === "flights") {
+        form.action = googleDomain + "/travel/flights";
+        document.getElementById("q-input").value = `Flights from ${from} to ${to} ${date}`;
+      } else {
+        form.action = googleDomain + "/travel/hotels";
+        document.getElementById("q-input").value = `Cheap student hostels in ${to} ${date}`;
+      }
+    }
+
+    const SYMS = { EUR: "€", USD: "$", GBP: "£" };
+    function recalcBudget() {
+      const sym = SYMS[document.getElementById("cur").value];
+      const days = Math.max(1, parseFloat(document.getElementById("c-days").value) || 1);
+      const fl = Math.max(0, parseFloat(document.getElementById("c-flight").value) || 0);
+      const ho = Math.max(0, parseFloat(document.getElementById("c-hostel").value) || 0) * days;
+      const fd = Math.max(0, parseFloat(document.getElementById("c-daily").value) || 0) * days;
+      const sum = fl + ho + fd;
+      const safeSum = Math.max(1, sum);
+
+      document.getElementById("out-total").textContent = sym + Math.round(sum);
+      document.getElementById("out-avg").textContent = `${sym}${Math.round(sum / days)} / day all-in`;
+      document.getElementById("txt-f").textContent = sym + Math.round(fl);
+      document.getElementById("txt-h").textContent = sym + Math.round(ho);
+      document.getElementById("txt-d").textContent = sym + Math.round(fd);
+
+      document.getElementById("bar-f").style.width = ((fl / safeSum) * 100) + "%";
+      document.getElementById("bar-h").style.width = ((ho / safeSum) * 100) + "%";
+      document.getElementById("bar-d").style.width = ((fd / safeSum) * 100) + "%";
+    }
+
+    const BAG_DB = {
+      ryanair: { dim: "40 × 20 × 25 cm", wt: "Must fit under seat", pen: "€46 – €70", tip: "💡 Tip: Use a soft 20L backpack—never bring a hard-shell suitcase without Priority!" },
+      wizzair: { dim: "40 × 30 × 20 cm", wt: "Max 10 kg (Under seat)", pen: "€30 – €60", tip: "💡 Tip: Slightly wider than Ryanair—keep heavy chargers in your jacket pockets." },
+      easyjet: { dim: "45 × 36 × 20 cm", wt: "Max 15 kg (Under seat)", pen: "£48", tip: "💡 Tip: Generous 45cm height easily fits standard laptop/school backpacks." },
+      spirit: { dim: "18 × 14 × 8 in", wt: "Must fit in metal sizer", pen: "$79 – $99", tip: "💡 Tip: Tuck all backpack straps inside before boarding—Spirit checks almost every bag!" },
+      frontier: { dim: "14 × 18 × 8 in", wt: "Must fit in metal sizer", pen: "$99", tip: "💡 Tip: Do not overstuff—if you have to push it into the sizer, they charge $99." },
+      airasia: { dim: "56 × 36 × 23 cm + small bag", wt: "7 kg combined limit", pen: "$30 – $50", tip: "💡 Tip: AirAsia weighs cabin bags at check-in—wear your heaviest hoodie on the plane." }
+    };
+
+    function updateBagInfo() {
+      const d = BAG_DB[document.getElementById("bag-airline").value];
+      document.getElementById("b-dim").textContent = d.dim;
+      document.getElementById("b-wt").textContent = d.wt;
+      document.getElementById("b-pen").textContent = d.pen;
+      document.getElementById("b-advice").textContent = d.tip;
+    }
+
+    recalcBudget();
   </script>
 </body>
 </html>
